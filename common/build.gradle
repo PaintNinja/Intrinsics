@@ -1,0 +1,22 @@
+plugins {
+    id 'java'
+    id 'multiloader-common'
+}
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(25)
+
+configurations {
+    commonJava {
+        canBeResolved = false
+        canBeConsumed = true
+    }
+    commonResources {
+        canBeResolved = false
+        canBeConsumed = true
+    }
+}
+
+artifacts {
+    commonJava sourceSets.main.java.sourceDirectories.singleFile
+    commonResources sourceSets.main.resources.sourceDirectories.singleFile
+}

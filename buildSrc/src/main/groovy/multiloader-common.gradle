@@ -1,0 +1,15 @@
+plugins {
+    id 'java-library'
+}
+
+base.archivesName = "Intrinsics-${project.name}"
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(25)
+    withSourcesJar()
+//    withJavadocJar()
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}

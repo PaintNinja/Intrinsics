@@ -1,0 +1,33 @@
+plugins {
+    id 'java'
+    id 'multiloader-loader'
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    compileOnly 'dev.lukebemish:javac-post-processor:0.1.4'
+    compileOnly 'org.ow2.asm:asm-tree:9.10.1'
+    implementation 'org.ow2.asm:asm-analysis:9.10.1'
+    implementation libs.jspecify.annotations
+
+    testImplementation platform('org.junit:junit-bom:5.12.2')
+    testImplementation 'com.google.testing.compile:compile-testing:0.23.0'
+    testImplementation 'dev.lukebemish:javac-post-processor:0.1.4'
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testImplementation 'org.jetbrains:annotations:26.0.2'
+    testImplementation project(':common')
+    testRuntimeOnly 'dev.lukebemish:javac-post-processor:0.1.4'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+tasks.named('test', Test) {
+    useJUnitPlatform()
+    jvmArgs(
+            '--add-exports=jdk.compiler/com.sun.tools.javac.api=ALL-UNNAMED',
+            '--add-exports=jdk.compiler/com.sun.tools.javac.jvm=ALL-UNNAMED',
+            '--add-exports=jdk.compiler/com.sun.tools.javac.util=ALL-UNNAMED'
+    )
+}

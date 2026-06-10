@@ -1,0 +1,24 @@
+import dev.lukebemish.javacpostprocessor.plugin.PostProcessorExtension
+
+plugins {
+    id 'multiloader-loader'
+    id 'dev.lukebemish.javac-post-processor'
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    annotationProcessor 'dev.lukebemish:javac-post-processor:0.1.4'
+    annotationProcessor project(':compiler-plugin')
+}
+
+tasks.named('compileJava', JavaCompile) {
+    javacPostProcessor { PostProcessorExtension extension ->
+        extension.plugins.add('intrinsics')
+    }
+
+    // required by dev.lukebemish.javac-post-processor
+    options.fork = true
+}

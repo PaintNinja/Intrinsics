@@ -1,0 +1,23 @@
+plugins {
+    id 'org.gradle.toolchains.foojay-resolver-convention' version '1.0.0'
+}
+
+rootProject.name = 'Intrinsics'
+
+dependencyResolutionManagement {
+    versionCatalogs.register('libs') {
+        // https://mvnrepository.com/artifact/org.jspecify/jspecify
+        library 'jspecify-annotations', 'org.jspecify', 'jspecify' version '1.0.0'
+
+        // https://mvnrepository.com/artifact/com.google.errorprone/error_prone_core
+        library 'errorprone-core', 'com.google.errorprone', 'error_prone_core' version '2.49.0'
+
+        // https://mvnrepository.com/artifact/com.uber.nullaway/nullaway
+        library 'nullaway', 'com.uber.nullaway', 'nullaway' version '0.13.4'
+    }
+}
+
+include 'common'
+include 'test'
+
+include 'compiler-plugin'

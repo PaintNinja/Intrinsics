@@ -1,0 +1,46 @@
+import net.ltgt.gradle.errorprone.ErrorProneOptions
+import net.ltgt.gradle.nullaway.NullAwayOptions
+
+plugins {
+    id 'java-library'
+    id 'dev.lukebemish.javac-post-processor' version '0.1.4' apply false
+    id 'net.ltgt.errorprone' version '5.1.0' apply false
+    id 'net.ltgt.nullaway' version '3.0.0' apply false
+}
+
+subprojects {
+    repositories {
+        mavenCentral()
+    }
+
+    pluginManager.withPlugin('java-library') {
+        apply plugin: 'net.ltgt.errorprone'
+        apply plugin: 'net.ltgt.nullaway'
+
+        dependencies {
+            compileOnly(libs.jspecify.annotations)
+            errorprone(libs.errorprone.core)
+            errorprone(libs.nullaway)
+        }
+
+        tasks.withType(JavaCompile).configureEach {
+            // Set up compile-time enforcement of the jSpecify spec via ErrorProne and NullAway
+            options.errorprone { ErrorProneOptions errorProne ->
+//                errorProne.disableAllChecks = true // Opt-into only the checks we care about
+
+                // Enforce the jSpecify spec
+                errorProne.nullaway { NullAwayOptions nullAway ->
+                    nullAway.jspecifyMode = true
+                    nullAway.onlyNullMarked = true // Only enforce nullability checks on @NullMarked classes and packages
+                    nullAway.error() // Throw a compile error on jSpecify spec violations
+                }
+
+                errorProne.disable 'DoNotCallSuggester', 'TypeParameterUnusedInFormals', 'VoidUsed', 'EmptyCatch'
+                errorProne.disable 'ImmutableEnumChecker' // ErrorProne incorrectly assumes ClassDesc is mutable
+
+                // Enforce the ErrorProne checks we care about
+//                errorProne.error 'FieldCanBeFinal', 'MethodCanBeStatic', 'LambdaFunctionalInterface', 'IfChainToSwitch'
+            }
+        }
+    }
+}
